@@ -1,0 +1,104 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  scroll-behavior: smooth;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+:root {
+  /* Funky Neon / Cyber Terminal UI */
+  --bg-color: #0d0a1b; /* Deep purple/space dark */
+  --bg-sidebar: #130f24; 
+  --bg-panel: rgba(25, 20, 45, 0.6); /* Glassy panel */
+  
+  --text-main: #fcfbfe;
+  --text-muted: #958bbc;
+  --text-dim: #60558a;
+  
+  --accent-blue: #00f0ff; /* Neon Cyan */
+  --accent-blue-hover: #00c3ff;
+  --accent-green: #39ff14; /* Neon Green */
+  --accent-red: #ff0055; /* Neon Pink/Red */
+  --accent-purple: #b537f2; /* Electric Purple */
+  
+  --border-color: rgba(181, 55, 242, 0.4); /* Glowy purple border */
+  
+  --hover-bg: rgba(0, 240, 255, 0.15); /* Cyan hover tint */
+  --input-bg: rgba(0, 0, 0, 0.4);
+}
+
+[data-theme='light'] {
+  --bg-color: #f6e8ff; /* Funky pale lilac */
+  --bg-sidebar: #eccdff;
+  --bg-panel: rgba(255, 255, 255, 0.8);
+  --text-main: #2b1154;
+  --text-muted: #5e438e;
+  --text-dim: #9275c6;
+  --border-color: #d194ff;
+  --hover-bg: rgba(181, 55, 242, 0.15);
+  --input-bg: rgba(255, 255, 255, 0.6);
+  --accent-blue: #00aaff;
+  --accent-green: #00cc11;
+  --accent-red: #ff0055;
+}
+
+body {
+  background: var(--bg-color);
+  background-image: 
+    radial-gradient(circle at top right, rgba(0, 240, 255, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at bottom left, rgba(181, 55, 242, 0.1) 0%, transparent 40%);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans), sans-serif;
+  overflow: hidden; 
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0;
+  text-shadow: 0 2px 10px rgba(0, 240, 255, 0.2);
+}
+
+::selection {
+  background-color: var(--accent-purple);
+  color: #fff;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-blue);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Animations */
+@keyframes neon-pulse {
+  0% { box-shadow: 0 0 5px var(--accent-blue), 0 0 10px var(--accent-blue); }
+  50% { box-shadow: 0 0 10px var(--accent-blue), 0 0 20px var(--accent-blue); }
+  100% { box-shadow: 0 0 5px var(--accent-blue), 0 0 10px var(--accent-blue); }
+}
